@@ -12,7 +12,7 @@ function nuevoCodigo() {
 }
 
 function esLocal() {
-  return new URLSearchParams(location.search).has('local');
+  return window.DOCE_UVAS_LOCAL === true || new URLSearchParams(location.search).has('local');
 }
 
 // ---------- Lado pantalla (anfitrión) ----------

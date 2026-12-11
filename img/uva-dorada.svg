@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<defs><radialGradient id="cd" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff1b8"/><stop offset=".55" stop-color="#ffc23d"/><stop offset="1" stop-color="#c98a12"/></radialGradient></defs>
+<ellipse cx="60" cy="112" rx="30" ry="5" fill="#0d0724" opacity=".35"/>
+<path d="M60 30 q-2 -10 4 -16" fill="none" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round"/>
+<path d="M64 20 q16 -14 30 -4 q-12 14 -30 4z" fill="#3fae5a" stroke="#2a1433" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="60" cy="68" r="40" fill="url(#cd)" stroke="#2a1433" stroke-width="4"/>
+<ellipse cx="44" cy="48" rx="10" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 44 48)"/>
+<!-- guiño -->
+<ellipse cx="46" cy="62" rx="7" ry="9" fill="#2a1433"/><circle cx="48" cy="58" r="3" fill="#fff"/>
+<path d="M66 64 q8 -8 16 0" fill="none" stroke="#2a1433" stroke-width="4" stroke-linecap="round"/>
+<!-- sonrisa con lengua -->
+<path d="M46 78 q14 12 30 -2" fill="none" stroke="#2a1433" stroke-width="4" stroke-linecap="round"/>
+<path d="M62 82 q2 10 9 6 q3 -5 -1 -9z" fill="#ff5468" stroke="#2a1433" stroke-width="2"/>
+<!-- pajarita -->
+<path d="M60 104 l-16 -8 v16 z M60 104 l16 -8 v16 z" fill="#ff5468" stroke="#2a1433" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="60" cy="104" r="5" fill="#b8213d" stroke="#2a1433" stroke-width="2"/>
+</svg>

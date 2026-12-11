@@ -15,7 +15,7 @@ function carriles() {
   return J.jugadores.map((j, i) => ({ x: i * ancho, ancho, cx: i * ancho + ancho / 2 }));
 }
 function cabecera(titulo, sub) {
-  texto(titulo, W / 2, 40, { tam: 38, color: '#ffd76a' });
+  texto(titulo, W / 2, 40, { tam: 38, color: PALETA.dorado });
   if (sub) texto(sub, W / 2, 80, { tam: 22, color: '#ccd' });
 }
 function nombreCarril(c, j, extra) {
@@ -153,7 +153,7 @@ const LLUVIA = {
           if (i > 0) { g.fillStyle = '#fff2'; g.fillRect(c.x - 1, 100, 2, H - 100); }
           s.objetos.forEach((o) => {
             const ox = c.x + o.rel * c.ancho;
-            if (o.tipo === 'petardo') { caja(ox - 9, o.y - 22, 18, 44, 5, '#d8433b', '#fff'); g.fillStyle = '#ffd76a'; g.fillRect(ox - 1, o.y - 32 + Math.sin(t * 40) * 3, 3, 10); }
+            if (o.tipo === 'petardo') { caja(ox - 9, o.y - 22, 18, 44, 5, '#d8433b', '#fff'); g.fillStyle = PALETA.dorado; g.fillRect(ox - 1, o.y - 32 + Math.sin(t * 40) * 3, 3, 10); }
             else uva(ox, o.y, 1.3, o.tipo === 'dorada' ? '#ffd23c' : '#8e5bea');
           });
           g.globalAlpha = s.aturdido ? 0.4 + 0.4 * Math.sin(t * 30) : 1;
@@ -223,11 +223,11 @@ const PETARDO = {
         cabecera('Petardo', `Ronda ${ronda} de ${RONDAS}`);
         if (fase === 'mecha') {
           caja(W / 2 - 40, 250, 80, 200, 14, '#d8433b', '#fff');
-          texto('★', W / 2, 350, { tam: 50, color: '#ffd76a' });
+          texto('★', W / 2, 350, { tam: 50, color: PALETA.dorado });
           g.strokeStyle = '#ddd'; g.lineWidth = 4; g.beginPath(); g.moveTo(W / 2, 250); g.quadraticCurveTo(W / 2 + 40, 210, W / 2 + 10, 180); g.stroke();
-          for (let k = 0; k < 6; k++) { g.fillStyle = k % 2 ? '#ffd76a' : '#ff8a3c'; g.fillRect(W / 2 + 10 + azar(-14, 14), 180 + azar(-14, 14), 4, 4); }
+          for (let k = 0; k < 6; k++) { g.fillStyle = k % 2 ? PALETA.dorado : '#ff8a3c'; g.fillRect(W / 2 + 10 + azar(-14, 14), 180 + azar(-14, 14), 4, 4); }
         } else if (fase === 'boom') {
-          texto('¡BUM!', W / 2 + azar(-6, 6), 350 + azar(-6, 6), { tam: 160, color: '#ffd76a' });
+          texto('¡BUM!', W / 2 + azar(-6, 6), 350 + azar(-6, 6), { tam: 160, color: PALETA.dorado });
         } else {
           texto(ganador ? `¡${ganador.nombre} ha sido el más rápido!` : 'Nadie ha pulsado a tiempo', W / 2, 350, { tam: 44, color: ganador ? ganador.color : '#fff' });
         }
@@ -442,7 +442,7 @@ const FINAL = {
         if (sonadas < 12) {
           const falta = prox - tiempo;
           if (falta < PASO && falta > -0.2) {
-            g.strokeStyle = '#ffd76a'; g.lineWidth = 6;
+            g.strokeStyle = PALETA.dorado; g.lineWidth = 6;
             g.beginPath(); g.arc(W / 2, 250, 95 + Math.max(0, falta) * 45, 0, 7); g.stroke();
           }
           g.strokeStyle = '#fff6'; g.lineWidth = 3; g.beginPath(); g.arc(W / 2, 250, 95, 0, 7); g.stroke();
@@ -456,7 +456,7 @@ const FINAL = {
             if (c) uva(x, y, 1.4, '#8e5bea');
             else { g.beginPath(); g.arc(x, y, 14, 0, 7); g.strokeStyle = k < sonadas ? '#ff4d5e88' : '#fff4'; g.lineWidth = 2; g.stroke(); }
           });
-          texto(String(st[i].comidas.filter(Boolean).length), 1080, y, { tam: 30, color: '#ffd76a' });
+          texto(String(st[i].comidas.filter(Boolean).length), 1080, y, { tam: 30, color: PALETA.dorado });
         });
       },
       resultado: () => st.map((s) => s.comidas.filter(Boolean).length),

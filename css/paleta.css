@@ -1,0 +1,40 @@
+/* Paleta de Doce Uvas: fiesta de Nochevieja.
+   Fuente única de color: host.js la lee con getComputedStyle (ver js/arte.js). */
+:root {
+  /* noche */
+  --noche-profunda: #0d0724;
+  --noche: #1a0f3d;
+  --noche-clara: #2e1a66;
+  --tinta: #2a1433;          /* contornos de los dibujos */
+
+  /* morados */
+  --morado: #7b3fe4;
+  --morado-oscuro: #4a1fa8;
+  --lila: #b48cff;
+
+  /* dorados */
+  --dorado: #ffc23d;
+  --dorado-claro: #ffe08a;
+  --dorado-oscuro: #c98a12;
+  --crema: #fff4dc;
+
+  /* rojos */
+  --rojo: #ff5468;
+  --rojo-oscuro: #b8213d;
+
+  /* acentos */
+  --verde-uva: #8fe07a;
+  --verde-hoja: #3fae5a;
+  --turquesa: #3fe0c5;
+  --blanco: #ffffff;
+  --gris-suave: #b9aee0;
+
+  /* jugadores (uva 1-4) */
+  --jugador-1: var(--rojo);
+  --jugador-2: var(--dorado);
+  --jugador-3: var(--verde-uva);
+  --jugador-4: var(--lila);
+
+  --fuente: "Trebuchet MS", "Nunito", system-ui, sans-serif;
+  --radio: 18px;
+}

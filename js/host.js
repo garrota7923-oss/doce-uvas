@@ -11,7 +11,9 @@ function ajustar() {
 addEventListener('resize', ajustar);
 ajustar();
 
-const COLORES = ['#ff4d5e', '#ffc93c', '#2ee6c8', '#b07cff'];
+const COLORES = [PALETA.rojo, PALETA.dorado, PALETA.verdeUva, PALETA.lila];
+const ARTE_UVA = ['uva-roja', 'uva-dorada', 'uva-verde', 'uva-lila']; // personaje de cada color
+const arteDe = (j) => ARTE_UVA[COLORES.indexOf(j.color)] || ARTE_UVA[0];
 const NOMBRES_BOT = ['Cotillón', 'Lentejuela', 'Serpentina', 'Matasuegras'];
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const azar = (a, b) => a + Math.random() * (b - a);
@@ -53,12 +55,12 @@ function posCasilla(i) {
   return { x: CENTRO.x + Math.cos(a) * RADIO, y: CENTRO.y + Math.sin(a) * RADIO, a };
 }
 const ESTILO_CASILLA = {
-  doce: { color: '#ffd76a', icono: '12' },
-  uva: { color: '#7d4bd8', icono: '+1' },
-  racimo: { color: '#4f2bb0', icono: '+3' },
-  petardo: { color: '#d8433b', icono: '-2' },
-  cotillon: { color: '#1fa38a', icono: '?' },
-  campana: { color: '#e0912f', icono: '♪' },
+  doce: { color: PALETA.dorado, icono: '12' },
+  uva: { color: PALETA.morado, icono: '+1' },
+  racimo: { color: PALETA.nocheClara, icono: '+3' },
+  petardo: { color: PALETA.rojo, icono: '-2' },
+  cotillon: { color: PALETA.turquesa, icono: '?' },
+  campana: { color: PALETA.doradoOscuro, icono: '♪' },
 };
 
 // ---------------- Mandos ----------------
@@ -70,7 +72,7 @@ function enviarA(j, msg) {
   if (!j.bot && j.conectado) red.enviar(j.conn, msg);
 }
 function infoA(j) {
-  enviarA(j, { t: 'info', nombre: j.nombre, color: j.color, uvas: j.uvas });
+  enviarA(j, { t: 'info', nombre: j.nombre, color: j.color, uvas: j.uvas, arte: arteDe(j) });
 }
 function todosEsperan(texto) {
   J.jugadores.forEach((j) => pantalla(j, { tipo: 'espera', texto }));
@@ -340,7 +342,7 @@ async function podio() {
 
 // ---------------- Dibujo ----------------
 function confeti(p, n) {
-  const cols = ['#ffd76a', '#ff4d5e', '#2ee6c8', '#b07cff', '#ffffff'];
+  const cols = [PALETA.dorado, PALETA.rojo, PALETA.turquesa, PALETA.lila, PALETA.crema];
   for (let i = 0; i < n; i++) {
     J.particulas.push({ x: p.x, y: p.y, vx: azar(-260, 260), vy: azar(-420, -80), vida: azar(1, 2), c: cols[i % cols.length], r: azar(0, 6) });
   }
@@ -349,7 +351,7 @@ function confeti(p, n) {
 function posJugadorEnPantalla(j) {
   const i = J.jugadores.indexOf(j);
   const p = posCasilla(j.pos);
-  const off = [[-12, -12], [12, -12], [-12, 12], [12, 12]][i] || [0, 0];
+  const off = [[-14, -14], [14, -14], [-14, 14], [14, 14]][i] || [0, 0];
   return { x: p.x + off[0], y: p.y + off[1] };
 }
 
@@ -369,6 +371,7 @@ function caja(x, y, w, h, r, relleno, borde) {
 }
 
 function uva(x, y, s = 1, color = '#8e5bea') {
+  if (pintar(color === '#ffd23c' ? 'uva-dorada' : 'uva-lila', x, y, 30 * s)) return;
   const pts = [[0, -8], [-7, -3], [7, -3], [-4, 4], [4, 4], [0, 11]];
   g.fillStyle = color;
   pts.forEach(([a, b]) => { g.beginPath(); g.arc(x + a * s, y + b * s, 5.5 * s, 0, 7); g.fill(); });
@@ -377,62 +380,77 @@ function uva(x, y, s = 1, color = '#8e5bea') {
 }
 
 function fondo(t) {
-  const gr = g.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, 800);
-  gr.addColorStop(0, '#1b2350');
-  gr.addColorStop(1, '#070a1c');
-  g.fillStyle = gr;
-  g.fillRect(0, 0, W, H);
-  // estrellas
+  if (!pintar('fondo', W / 2, H / 2, W, H)) {
+    const gr = g.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, 800);
+    gr.addColorStop(0, PALETA.nocheClara);
+    gr.addColorStop(1, PALETA.nocheProfunda);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, W, H);
+  }
+  // estrellas que titilan
   for (let i = 0; i < 70; i++) {
     const x = (i * 197) % W, y = (i * 113) % H;
     g.globalAlpha = 0.3 + 0.3 * Math.sin(t * 2 + i);
-    g.fillStyle = '#fff';
-    g.fillRect(x, y, 2, 2);
+    g.fillStyle = PALETA.crema;
+    g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill();
   }
   g.globalAlpha = 1;
 }
 
 function dibujarTablero(t) {
-  // esfera del reloj
-  g.beginPath(); g.arc(CENTRO.x, CENTRO.y, RADIO + 38, 0, 7); g.fillStyle = '#f4e6c3'; g.fill();
-  g.lineWidth = 10; g.strokeStyle = '#b8862b'; g.stroke();
-  g.beginPath(); g.arc(CENTRO.x, CENTRO.y, RADIO - 38, 0, 7); g.fillStyle = '#fbf3df'; g.fill();
-  // números
-  for (let h = 1; h <= 12; h++) {
-    const a = -Math.PI / 2 + (h / 12) * Math.PI * 2;
-    texto(String(h), CENTRO.x + Math.cos(a) * (RADIO - 70), CENTRO.y + Math.sin(a) * (RADIO - 70), { tam: 30, color: '#3a2a10' });
+  // esfera del reloj (SVG con números; si no ha cargado, versión sencilla)
+  if (!pintar('tablero', CENTRO.x, CENTRO.y, 700)) {
+    g.beginPath(); g.arc(CENTRO.x, CENTRO.y, RADIO + 38, 0, 7); g.fillStyle = PALETA.crema; g.fill();
+    g.lineWidth = 10; g.strokeStyle = PALETA.doradoOscuro; g.stroke();
+    for (let h = 1; h <= 12; h++) {
+      const a = -Math.PI / 2 + (h / 12) * Math.PI * 2;
+      texto(String(h), CENTRO.x + Math.cos(a) * (RADIO - 70), CENTRO.y + Math.sin(a) * (RADIO - 70), { tam: 30, color: PALETA.tinta });
+    }
   }
   // agujas: la de las horas marca la campanada
   const aH = -Math.PI / 2 + (Math.max(J.ronda, 0) / 12) * Math.PI * 2;
   const aM = -Math.PI / 2 + t * 0.6;
   g.lineCap = 'round';
-  g.strokeStyle = '#3a2a10';
-  g.lineWidth = 12; g.beginPath(); g.moveTo(CENTRO.x, CENTRO.y); g.lineTo(CENTRO.x + Math.cos(aH) * 120, CENTRO.y + Math.sin(aH) * 120); g.stroke();
-  g.lineWidth = 6; g.beginPath(); g.moveTo(CENTRO.x, CENTRO.y); g.lineTo(CENTRO.x + Math.cos(aM) * 175, CENTRO.y + Math.sin(aM) * 175); g.stroke();
-  g.beginPath(); g.arc(CENTRO.x, CENTRO.y, 12, 0, 7); g.fillStyle = '#b8862b'; g.fill();
-  if (J.ronda > 0) texto(`Campanada ${Math.min(J.ronda, J.totalRondas)} de ${J.totalRondas}`, CENTRO.x, CENTRO.y + 80, { tam: 22, color: '#7a5a20' });
-  // casillas
+  const aguja = (a, largo, ancho, color) => {
+    g.strokeStyle = PALETA.tinta; g.lineWidth = ancho + 5;
+    g.beginPath(); g.moveTo(CENTRO.x, CENTRO.y); g.lineTo(CENTRO.x + Math.cos(a) * largo, CENTRO.y + Math.sin(a) * largo); g.stroke();
+    g.strokeStyle = color; g.lineWidth = ancho; g.stroke();
+  };
+  aguja(aH, 120, 12, PALETA.rojo);
+  aguja(aM, 175, 6, PALETA.morado);
+  g.beginPath(); g.arc(CENTRO.x, CENTRO.y, 14, 0, 7); g.fillStyle = PALETA.dorado; g.fill();
+  g.lineWidth = 3; g.strokeStyle = PALETA.tinta; g.stroke();
+  if (J.ronda > 0) texto(`Campanada ${Math.min(J.ronda, J.totalRondas)} de ${J.totalRondas}`, CENTRO.x, CENTRO.y + 80, { tam: 22, color: PALETA.rojoOscuro });
+  // casillas ilustradas
   CASILLAS.forEach((tipo, i) => {
     const p = posCasilla(i);
+    if (pintar('casilla-' + tipo, p.x, p.y, tipo === 'doce' ? 70 : 56)) return;
     const e = ESTILO_CASILLA[tipo];
     g.beginPath(); g.arc(p.x, p.y, tipo === 'doce' ? 30 : 24, 0, 7);
     g.fillStyle = e.color; g.fill();
     g.lineWidth = 3; g.strokeStyle = '#fff8'; g.stroke();
     texto(e.icono, p.x, p.y + 1, { tam: tipo === 'doce' ? 22 : 18 });
   });
-  // fichas
-  J.jugadores.forEach((j, i) => {
+  // fichas: personajes uva (el del turno da saltitos)
+  J.jugadores.forEach((j) => {
     const p = posJugadorEnPantalla(j);
-    const salto = J.actual === j ? Math.abs(Math.sin(t * 6)) * 8 : 0;
+    const salto = J.actual === j ? Math.abs(Math.sin(t * 6)) * 10 : 0;
+    if (pintar(arteDe(j), p.x, p.y - salto - 8, 48)) return;
     g.beginPath(); g.arc(p.x, p.y - salto, 15, 0, 7);
     g.fillStyle = j.color; g.fill();
-    g.lineWidth = 3; g.strokeStyle = '#111'; g.stroke();
-    texto(j.nombre[0].toUpperCase(), p.x, p.y - salto + 1, { tam: 16, color: '#111' });
+    g.lineWidth = 3; g.strokeStyle = PALETA.tinta; g.stroke();
+    texto(j.nombre[0].toUpperCase(), p.x, p.y - salto + 1, { tam: 16, color: PALETA.tinta });
   });
   // dado
   if (J.dadoMostrado) {
-    caja(CENTRO.x - 50, CENTRO.y - 150, 100, 100, 18, '#fff', '#111');
-    texto(String(J.dadoMostrado), CENTRO.x, CENTRO.y - 98, { tam: 64, color: '#111' });
+    const giro = Math.sin(t * 30) * 0.15;
+    g.save(); g.translate(CENTRO.x, CENTRO.y - 100); g.rotate(giro);
+    const ok = pintar('dado-' + J.dadoMostrado, 0, 0, 110);
+    g.restore();
+    if (!ok) {
+      caja(CENTRO.x - 50, CENTRO.y - 150, 100, 100, 18, PALETA.crema, PALETA.tinta);
+      texto(String(J.dadoMostrado), CENTRO.x, CENTRO.y - 98, { tam: 64, color: PALETA.tinta });
+    }
   }
 }
 
@@ -441,12 +459,14 @@ function dibujarMarcadores() {
   J.jugadores.forEach((j, i) => {
     const [x, y] = esquinas[i];
     const activo = J.actual === j;
-    caja(x, y, 280, 90, 18, activo ? '#ffffff22' : '#00000066', activo ? '#fff' : j.color);
-    g.beginPath(); g.arc(x + 40, y + 45, 22, 0, 7); g.fillStyle = j.color; g.fill();
-    texto(j.nombre[0].toUpperCase(), x + 40, y + 46, { tam: 22, color: '#111' });
+    caja(x, y, 280, 90, 22, activo ? '#2e1a66ee' : '#0d0724cc', activo ? PALETA.dorado : j.color);
+    if (!pintar(arteDe(j), x + 40, y + 43, 66)) {
+      g.beginPath(); g.arc(x + 40, y + 45, 22, 0, 7); g.fillStyle = j.color; g.fill();
+      texto(j.nombre[0].toUpperCase(), x + 40, y + 46, { tam: 22, color: PALETA.tinta });
+    }
     texto(j.nombre + (j.conectado ? '' : ' (desconectado)'), x + 75, y + 30, { tam: 22, alin: 'left', maxAncho: 195 });
     uva(x + 90, y + 62, 1.1);
-    texto(String(j.uvas), x + 112, y + 64, { tam: 30, alin: 'left', color: '#ffd76a' });
+    texto(String(j.uvas), x + 112, y + 64, { tam: 30, alin: 'left', color: PALETA.dorado });
   });
 }
 
@@ -454,17 +474,17 @@ function dibujarCartel() {
   const c = J.cartel;
   if (!c) return;
   if (!c.texto && !c.lineas) { // cuenta atrás
-    texto(c.titulo, W / 2, H / 2, { tam: 180, color: '#ffd76a' });
+    texto(c.titulo, W / 2, H / 2, { tam: 180, color: PALETA.dorado });
     return;
   }
   const alto = c.grande ? 420 : 170;
   const y = H / 2 - alto / 2;
   g.fillStyle = '#000a'; g.fillRect(0, 0, W, H);
-  caja(W / 2 - 430, y, 860, alto, 28, '#141a3f', '#ffd76a');
-  texto(c.titulo, W / 2, y + 55, { tam: 46, color: '#ffd76a', maxAncho: 800 });
+  caja(W / 2 - 430, y, 860, alto, 28, PALETA.noche, PALETA.dorado);
+  texto(c.titulo, W / 2, y + 55, { tam: 46, color: PALETA.dorado, maxAncho: 800 });
   if (c.texto) envolver(c.texto, W / 2, y + 115, 780, 30);
   if (c.lineas) c.lineas.forEach((l, i) => texto(l, W / 2, y + 125 + i * 52, { tam: 30, maxAncho: 780 }));
-  if (c.pie) texto(c.pie, W / 2, y + alto - 30, { tam: 20, color: '#aab' });
+  if (c.pie) texto(c.pie, W / 2, y + alto - 30, { tam: 20, color: PALETA.grisSuave });
 }
 
 function envolver(t, x, y, ancho, tam) {

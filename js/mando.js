@@ -40,7 +40,9 @@ function vibrar(ms) { if (navigator.vibrate) navigator.vibrate(ms); }
 function alMensaje(msg) {
   if (msg.t === 'info') {
     document.body.style.setProperty('--mi-color', msg.color);
-    document.getElementById('yo').textContent = '● ' + msg.nombre;
+    const yo = document.getElementById('yo');
+    yo.textContent = msg.nombre;
+    if (msg.arte) { const im = document.createElement('img'); im.className = 'avatar'; im.src = 'img/' + msg.arte + '.svg'; im.alt = ''; yo.prepend(im); } else yo.prepend('● ');
     document.getElementById('yo').style.color = msg.color;
     document.getElementById('mis-uvas').textContent = '🍇 ' + msg.uvas;
   } else if (msg.t === 'pantalla') {

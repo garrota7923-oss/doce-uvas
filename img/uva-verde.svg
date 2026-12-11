@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<defs><radialGradient id="cv" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#d9ffc9"/><stop offset=".55" stop-color="#8fe07a"/><stop offset="1" stop-color="#3f9a48"/></radialGradient></defs>
+<ellipse cx="60" cy="112" rx="30" ry="5" fill="#0d0724" opacity=".35"/>
+<path d="M60 30 q-2 -10 4 -16" fill="none" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round"/>
+<path d="M64 20 q16 -14 30 -4 q-12 14 -30 4z" fill="#3fae5a" stroke="#2a1433" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="60" cy="68" r="40" fill="url(#cv)" stroke="#2a1433" stroke-width="4"/>
+<ellipse cx="44" cy="48" rx="10" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 44 48)"/>
+<!-- antifaz -->
+<path d="M26 58 q8 -12 34 -4 q26 -8 34 4 q-4 16 -18 12 q-10 -3 -16 -6 q-6 3 -16 6 q-14 4 -18 -12z" fill="#7b3fe4" stroke="#2a1433" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="30" cy="52" r="3" fill="#ffc23d"/><circle cx="90" cy="52" r="3" fill="#ffc23d"/>
+<!-- ojos sorprendidos -->
+<circle cx="45" cy="62" r="6" fill="#fff"/><circle cx="75" cy="62" r="6" fill="#fff"/>
+<circle cx="46" cy="62" r="3.5" fill="#2a1433"/><circle cx="76" cy="62" r="3.5" fill="#2a1433"/>
+<!-- boca en O -->
+<ellipse cx="60" cy="86" rx="7" ry="9" fill="#2a1433"/><ellipse cx="60" cy="90" rx="4" ry="3" fill="#ff9aa6"/>
+</svg>

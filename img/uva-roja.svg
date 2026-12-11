@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<defs><radialGradient id="cr" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".55" stop-color="#ff5468"/><stop offset="1" stop-color="#b8213d"/></radialGradient></defs>
+<ellipse cx="60" cy="112" rx="30" ry="5" fill="#0d0724" opacity=".35"/>
+<path d="M60 30 q-2 -10 4 -16" fill="none" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round"/>
+<path d="M64 20 q16 -14 30 -4 q-12 14 -30 4z" fill="#3fae5a" stroke="#2a1433" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="60" cy="68" r="40" fill="url(#cr)" stroke="#2a1433" stroke-width="4"/>
+<ellipse cx="44" cy="48" rx="10" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 44 48)"/>
+<!-- gorro de fiesta -->
+<path d="M70 34 L86 6 L100 40 Z" fill="#ffc23d" stroke="#2a1433" stroke-width="3" stroke-linejoin="round"/>
+<path d="M79 18 L93 23 M75 28 L97 33" stroke="#7b3fe4" stroke-width="4"/>
+<circle cx="86" cy="6" r="5" fill="#fff4dc" stroke="#2a1433" stroke-width="2"/>
+<!-- ojos brillantes -->
+<ellipse cx="46" cy="64" rx="7" ry="9" fill="#2a1433"/><ellipse cx="74" cy="64" rx="7" ry="9" fill="#2a1433"/>
+<circle cx="48" cy="60" r="3" fill="#fff"/><circle cx="76" cy="60" r="3" fill="#fff"/>
+<!-- sonrisa grande -->
+<path d="M44 80 q16 18 32 0 z" fill="#2a1433"/><path d="M52 88 q8 5 16 0 q-8 -3 -16 0z" fill="#ff9aa6"/>
+<ellipse cx="34" cy="78" rx="6" ry="4" fill="#ffc2c9" opacity=".8"/><ellipse cx="86" cy="78" rx="6" ry="4" fill="#ffc2c9" opacity=".8"/>
+</svg>

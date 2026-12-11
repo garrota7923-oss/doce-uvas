@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doce Uvas · Pantalla</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍇</text></svg>">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pantalla">
+  <canvas id="lienzo"></canvas>
+
+  <div id="sala">
+    <h1>🍇 Doce Uvas</h1>
+    <p class="lema">El juego de fiesta de Nochevieja. De 2 a 4 jugadores, con el móvil como mando.</p>
+    <div class="sala-cuerpo">
+      <div class="unirse">
+        <div id="qr"></div>
+        <p>Escanea el código con el móvil<br>o entra en:</p>
+        <a id="enlace" target="_blank"></a>
+        <p class="codigo-texto">Código de sala: <b id="codigo">····</b></p>
+      </div>
+      <div class="jugadores">
+        <h2>Jugadores</h2>
+        <ul id="lista"></ul>
+        <button id="btn-bot">+ Añadir jugador máquina</button>
+        <label class="rondas">Campanadas:
+          <select id="sel-rondas">
+            <option value="4">4 (rápida)</option>
+            <option value="8">8</option>
+            <option value="12">12 (completa)</option>
+          </select>
+        </label>
+        <button id="btn-empezar" class="principal" disabled>¡Empezar!</button>
+        <p id="estado-red" class="estado">Conectando…</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/peerjs.min.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/minijuegos.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>

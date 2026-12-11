@@ -5,8 +5,11 @@ const g = lienzo.getContext('2d');
 lienzo.width = W; lienzo.height = H;
 function ajustar() {
   const r = Math.min(innerWidth / W, innerHeight / H);
-  lienzo.style.width = W * r + 'px';
-  lienzo.style.height = H * r + 'px';
+  for (const c of [lienzo, document.getElementById('lienzo3d')]) {
+    if (!c) continue;
+    c.style.width = W * r + 'px';
+    c.style.height = H * r + 'px';
+  }
 }
 addEventListener('resize', ajustar);
 ajustar();
@@ -15,6 +18,8 @@ const COLORES = [PALETA.rojo, PALETA.dorado, PALETA.verdeUva, PALETA.lila];
 const ARTE_UVA = ['uva-roja', 'uva-dorada', 'uva-verde', 'uva-lila']; // personaje de cada color
 const arteDe = (j) => ARTE_UVA[COLORES.indexOf(j.color)] || ARTE_UVA[0];
 const NOMBRES_BOT = ['Cotillón', 'Lentejuela', 'Serpentina', 'Matasuegras'];
+window.arteDe = arteDe;
+window.PALETA = PALETA;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const azar = (a, b) => a + Math.random() * (b - a);
 const azarEntero = (a, b) => Math.floor(azar(a, b + 1));
@@ -48,6 +53,7 @@ const CASILLAS = (() => {
   }
   return t;
 })();
+window.CASILLAS = CASILLAS;
 const CENTRO = { x: W / 2, y: H / 2 + 10 };
 const RADIO = 285;
 function posCasilla(i) {
@@ -349,6 +355,8 @@ function confeti(p, n) {
 }
 
 function posJugadorEnPantalla(j) {
+  const p3 = window.Escena3D && window.Escena3D.proyectar(j);
+  if (p3) return p3;
   const i = J.jugadores.indexOf(j);
   const p = posCasilla(j.pos);
   const off = [[-14, -14], [14, -14], [-14, 14], [14, 14]][i] || [0, 0];
@@ -522,7 +530,11 @@ function bucle(ahora) {
     J.mj.actualizar(dt);
     J.mj.dibujar(g, t);
   } else if (J.fase !== 'sala') {
-    dibujarTablero(t);
+    if (window.Escena3D) {
+      // tablero en 3D: el lienzo 2D queda transparente encima para marcadores y carteles
+      g.clearRect(0, 0, W, H);
+      window.Escena3D.render(J, t, dt);
+    } else dibujarTablero(t);
     dibujarMarcadores();
   }
   dibujarParticulas(dt);

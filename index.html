@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body class="pantalla">
+  <canvas id="lienzo3d"></canvas>
   <canvas id="lienzo"></canvas>
 
   <div id="sala">
@@ -45,5 +46,7 @@
   <script src="js/arte.js"></script>
   <script src="js/minijuegos.js"></script>
   <script src="js/host.js"></script>
+  <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+  <script type="module" src="js/escena3d.js"></script>
 </body>
 </html>
